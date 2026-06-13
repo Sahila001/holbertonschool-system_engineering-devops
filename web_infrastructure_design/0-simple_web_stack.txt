@@ -1,0 +1,43 @@
+What is a server?
+
+A server is a machine or program that stays running most of the time and responds to requests from other computers.
+It delivers services such as websites, data, or applications to users over a network.
+
+What is the role of the domain name?
+
+A domain name is used to identify a website in a simple way.
+Instead of using an IP address, users type a readable name like foobar.com to reach the server.
+
+What type of DNS record www is in www.foobar.com?
+
+The “www” part is usually configured as a DNS record (commonly A or CNAME) that redirects to the main server IP address.
+
+What is the role of the web server?
+
+The web server receives incoming requests from browsers and returns the website content.
+It handles static files and passes dynamic requests to the application layer when needed.
+
+What is the role of the application server?
+
+This component runs the backend logic of the website.
+It processes requests, applies rules from the codebase, and prepares responses for users.
+
+What is the role of the database?
+
+The database is responsible for storing and managing structured information.
+It allows the system to save data and retrieve it efficiently when requested.
+
+What is the server using to communicate with the computer of the user requesting the website?
+
+Communication happens through web protocols like HTTP or HTTPS, built on top of TCP/IP.
+
+What are the issues with this infrastructure?
+
+SPOF (Single Point of Failure):
+Since everything runs on one server, failure of that machine stops the entire service.
+
+Maintenance downtime:
+Any update or restart affects all services, making the website unavailable temporarily.
+
+Limited scalability:
+A single server has limited resources, so it cannot handle large amounts of traffic efficiently.
