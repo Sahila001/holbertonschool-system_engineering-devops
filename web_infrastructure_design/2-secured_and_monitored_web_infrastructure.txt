@@ -1,0 +1,89 @@
+Main components
+Load balancer (HAproxy + SSL certificate)
+
+The load balancer receives all incoming traffic and distributes it to the web servers.
+It also uses an SSL certificate to encrypt traffic (HTTPS), so communication between user and infrastructure is secure.
+
+Web servers (2 servers)
+
+Each server runs:
+
+Nginx (web server)
+Application server
+Application code
+MySQL client (connects to database)
+
+They handle user requests and execute the application logic.
+
+Database server (MySQL)
+
+A dedicated database server stores and manages all application data.
+It acts as the central data storage for the system.
+
+Firewalls (3)
+
+Firewalls are placed:
+
+In front of the load balancer
+Between load balancer and servers
+Between servers and database
+
+They control incoming and outgoing traffic and block unauthorized access.
+
+Monitoring clients (3 agents)
+
+Each server runs a monitoring agent (e.g., Sumologic, Prometheus, Datadog).
+These agents collect system metrics like CPU usage, memory, traffic, and errors.
+
+Why each element is added
+Firewalls: to protect the system from unauthorized access and attacks
+HTTPS (SSL certificate): to encrypt traffic and protect user data
+Monitoring clients: to observe system health and detect problems early
+3 servers setup: to improve availability and distribute workload
+What firewalls do
+
+Firewalls filter network traffic based on rules.
+They allow only trusted connections and block malicious or unwanted traffic.
+
+Why HTTPS is used
+
+HTTPS encrypts data between the user and the server.
+This prevents attackers from reading or modifying sensitive information such as passwords or personal data.
+
+What monitoring is used for
+
+Monitoring is used to track:
+
+Server performance (CPU, RAM, disk)
+Application errors
+Traffic levels
+System availability
+
+It helps detect issues before they become serious problems.
+
+How monitoring tools collect data
+
+Monitoring agents installed on each server:
+
+Collect metrics locally
+Send data to a central monitoring system
+The system analyzes and displays dashboards/alerts
+How to monitor QPS (Queries Per Second)
+
+To monitor QPS:
+
+Track number of HTTP requests per second at the web server or load balancer
+Use monitoring tools to record request rate metrics
+Set alerts if traffic exceeds normal thresholds
+Issues with this infrastructure
+SSL termination at load balancer
+Traffic between load balancer and servers is not encrypted
+If internal network is compromised, data can be exposed
+Single MySQL write server issue
+Only one database handles writes
+It becomes a bottleneck under heavy load
+If it fails, the system cannot accept writes
+Same components on all servers
+Each server runs web, app, and database client roles
+Hard to scale specific parts independently
+Increases complexity and resource contention on each server

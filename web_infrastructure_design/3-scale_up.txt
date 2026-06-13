@@ -1,0 +1,55 @@
+Main idea of this upgrade
+
+This infrastructure separates all major components into different servers and improves availability by using a load balancer cluster.
+
+Components
+Load balancer cluster (HAproxy x2)
+
+There are now two load balancers working together in a cluster.
+
+They distribute traffic between web servers
+They are configured for high availability (failover)
+If one load balancer fails, the second one takes over
+
+This removes the load balancer as a single point of failure.
+
+Web server (1 server)
+
+This server runs only Nginx.
+
+It handles HTTP/HTTPS requests
+Serves static content
+Forwards dynamic requests to the application server
+Application server (1 server)
+
+This server runs only the application logic.
+
+Executes backend code
+Processes user requests
+Communicates with the database server
+Database server (1 server)
+
+This server runs MySQL.
+
+Stores and manages all application data
+Handles database queries from the application server
+Can be expanded later into replication for scalability
+Why each element is added
+Second load balancer: improves availability and removes SPOF
+Dedicated web server: handles only HTTP traffic, improving performance
+Dedicated application server: isolates business logic for better scalability
+Dedicated database server: centralizes data and allows easier optimization
+Key improvements (Application vs Web server)
+Web server: handles incoming HTTP requests and static content
+Application server: processes logic and generates dynamic responses
+
+Separating them allows each layer to scale independently.
+
+What this architecture improves
+Better scalability (each component can be scaled separately)
+Better reliability (no single load balancer failure)
+Better organization (clear separation of roles)
+Remaining limitations
+Database is still a single point of failure
+Scaling database requires additional architecture (replication/sharding)
+Infrastructure is more complex to manage

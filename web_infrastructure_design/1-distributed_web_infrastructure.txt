@@ -1,0 +1,71 @@
+Components of the infrastructure
+Load balancer (HAproxy)
+
+The load balancer sits in front of the servers and distributes incoming traffic between them.
+It improves performance and availability by preventing one server from being overloaded.
+
+Web servers (Nginx on both servers)
+
+Each server has Nginx installed.
+It receives HTTP requests and serves static content or forwards dynamic requests to the application server.
+
+Application servers (on both servers)
+
+These run the application code.
+They process user requests, execute business logic, and communicate with the database when needed.
+
+Database (MySQL)
+
+The database stores application data.
+In this setup, it is configured as a Primary-Replica (Master-Slave) cluster.
+
+Why each component is added
+Load balancer: to distribute traffic and improve availability
+2 servers: to handle more traffic and provide redundancy
+Web server: to handle HTTP requests
+Application server: to run backend logic
+Database cluster: to improve data reliability and read performance
+Load balancing algorithm
+
+The load balancer is typically configured with Round Robin.
+This means each new request is sent to the next server in sequence:
+
+Request 1 → Server 1
+Request 2 → Server 2
+Request 3 → Server 1 (again)
+
+This ensures an even distribution of traffic.
+
+Active-Active vs Active-Passive
+Active-Active
+
+Both servers are active at the same time and handle traffic simultaneously.
+
+Active-Passive
+
+One server is active and handles all traffic, while the second server stays on standby and only activates if the first one fails.
+
+Primary-Replica (Master-Slave) database
+
+The Primary node handles all write operations (INSERT, UPDATE, DELETE).
+The Replica node copies data from the primary and is mainly used for read operations.
+
+Data is synchronized from Primary to Replica continuously.
+
+Difference between Primary and Replica
+Primary: handles writes and is the main source of truth
+Replica: handles reads and provides backup if Primary fails
+
+The application writes only to the Primary, but can read from both depending on configuration.
+
+Issues with this infrastructure
+SPOF (Single Point of Failure)
+Load balancer can be a SPOF if not duplicated
+Primary database is a SPOF if no failover exists
+Security issues
+No firewall to filter traffic
+No HTTPS, so data is not encrypted
+System is exposed to attacks (e.g., DDoS, sniffing)
+No monitoring
+No system to track performance or failures
+Problems may go unnoticed until complete downtime occurs
